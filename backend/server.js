@@ -1,0 +1,18 @@
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const dotenv = require('dotenv');
+dotenv.config();
+const { sequelize } = require('./models');
+const auth = require('./routes/auth');
+const events = require('./routes/events');
+const admin = require('./routes/admin');
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+app.use('/uploads', express.static('uploads'));
+app.use('/api/auth', auth);
+app.use('/api/events', events);
+app.use('/api/admin', admin);
+const PORT = process.env.PORT || 4000;
+sequelize.sync().then(()=> app.listen(PORT, ()=> console.log('Backend running on', PORT)));
